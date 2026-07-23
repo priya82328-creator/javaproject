@@ -7,6 +7,7 @@ import java.util.ArrayList;
 /**
  * Patient Record System - main window.
  * Screens: Home -> New Patient Form / Old Patient List -> Patient Detail
+ * (This class was called "PatientApp" before, now renamed to "patient")
  */
 public class patient extends JFrame {
 
@@ -61,8 +62,10 @@ public class patient extends JFrame {
             cards.show(screens, "FORM");
         });
         oldBtn.addActionListener(e -> {
-            refreshList();
-            cards.show(screens, "LIST");
+            if (checkPassword()) {
+                refreshList();
+                cards.show(screens, "LIST");
+            }
         });
 
         gbc.gridy = 0; center.add(newBtn, gbc);
@@ -76,6 +79,23 @@ public class patient extends JFrame {
         panel.add(countLabel, BorderLayout.SOUTH);
 
         return panel;
+    }
+
+    // ---------- PASSWORD CHECK ----------
+    private boolean checkPassword() {
+        JPasswordField passwordField = new JPasswordField();
+        int result = JOptionPane.showConfirmDialog(this, passwordField,
+                "Enter password to view patient records", JOptionPane.OK_CANCEL_OPTION);
+
+        if (result != JOptionPane.OK_OPTION) return false;
+
+        String entered = new String(passwordField.getPassword());
+        if (PasswordUtil.isCorrect(entered)) {
+            return true;
+        } else {
+            JOptionPane.showMessageDialog(this, "Incorrect password.", "Access Denied", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
     }
 
     // ---------- NEW PATIENT FORM ----------
