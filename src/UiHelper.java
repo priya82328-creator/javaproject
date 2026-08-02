@@ -2,10 +2,6 @@ import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
 
-/**
- * Small helper methods for building the same-looking buttons, labels and
- * headers everywhere, so the main class stays short and readable.
- */
 public class UiHelper {
 
     public static JButton button(String text, Color color) {

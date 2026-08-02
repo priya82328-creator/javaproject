@@ -1,9 +1,6 @@
 import java.awt.*;
 
-/**
- * All colors and fonts used in the app live here.
- * Change a value once, and it updates everywhere.
- */
+
 public class Theme {
     // Cute pastel palette
     public static final Color BG        = new Color(253, 247, 240); // cream background

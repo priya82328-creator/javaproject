@@ -1,9 +1,7 @@
 import java.io.*;
 import java.util.*;
 
-/**
- * Handles saving and loading patients to/from "patients.txt".
- */
+
 public class Patientstorage {
     private static final String FILE_NAME = "patients.txt";
 

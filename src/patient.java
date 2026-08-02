@@ -4,11 +4,6 @@ import java.awt.event.*;
 import java.util.List;
 import java.util.ArrayList;
 
-/**
- * Patient Record System - main window.
- * Screens: Home -> New Patient Form / Old Patient List -> Patient Detail
- * (This class was called "PatientApp" before, now renamed to "patient")
- */
 public class patient extends JFrame {
 
     private final CardLayout cards = new CardLayout();
@@ -39,7 +34,6 @@ public class patient extends JFrame {
         cards.show(screens, "HOME");
     }
 
-    // ---------- HOME ----------
     private JPanel buildHomeScreen() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Theme.BG);
@@ -81,7 +75,6 @@ public class patient extends JFrame {
         return panel;
     }
 
-    // ---------- PASSWORD CHECK ----------
     private boolean checkPassword() {
         JPasswordField passwordField = new JPasswordField();
         int result = JOptionPane.showConfirmDialog(this, passwordField,
@@ -98,7 +91,6 @@ public class patient extends JFrame {
         }
     }
 
-    // ---------- NEW PATIENT FORM ----------
     private JPanel buildFormScreen() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Theme.BG);
@@ -193,7 +185,6 @@ public class patient extends JFrame {
         cards.show(screens, "HOME");
     }
 
-    // ---------- OLD PATIENT LIST ----------
     private JPanel buildListScreen() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Theme.BG);
@@ -253,7 +244,6 @@ public class patient extends JFrame {
         return row;
     }
 
-    // ---------- PATIENT DETAIL ----------
     private void showDetail(Main p) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Theme.BG);
